@@ -1,0 +1,15 @@
+Package: netbox-to-unbound
+Version: 1.0.1
+Architecture: all
+Maintainer: Rowan Smith <rowan@example.nz>
+Depends: python3, python3-requests
+Recommends: unbound
+Filename: ./netbox-to-unbound_1.0.1_all.deb
+Size: 8594
+MD5sum: 0e2bcb3fc5f624e5c4ec21304b2c44c6
+SHA1: 9092755e6ef447428165130555d7cf3aa0635445
+SHA256: 7e762b84fbe7a675083a0825a4eeb93f3d2b4f1a82e584dc3acabaa1b002fd16
+Description: Sync NetBox DNS records to Unbound
+ Pulls every NetBox IP address that has a dns_name and renders an Unbound
+ local-data config (A/AAAA + PTR), refreshed by a 5-minute systemd timer.
+

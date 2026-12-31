@@ -13,3 +13,22 @@ Description: Sync NetBox DNS records to Unbound
  Pulls every NetBox IP address that has a dns_name and renders an Unbound
  local-data config (A/AAAA + PTR), refreshed by a 5-minute systemd timer.
 
+Package: obunsealer
+Version: 1.0.0
+Architecture: all
+Maintainer: Rowan Smith <rowanbsmith@users.noreply.github.com>
+Installed-Size: 26
+Depends: debconf (>= 0.5) | debconf-2.0, systemd, jq, qemu-server
+Filename: ./obunsealer_1.0.0_all.deb
+Size: 5572
+MD5sum: 77374253f447956837ba2cdc44bd8361
+SHA1: d6a00a145e4bb3e949a1c7c50841563abfa7f3db
+SHA256: d4f0a142af59169f20d9c22451f616faaea1355b8026375bc9e31605d180e5a5
+Section: admin
+Priority: optional
+Homepage: https://github.com/rowanbsmith/obunsealer
+Description: Unseal an OpenBao VM from its Proxmox VE node
+ Keeps the OpenBao unseal key on the hypervisor's (encrypted) disk and checks
+ the OpenBao VM on that node every 30 seconds. If OpenBao is sealed, the key is
+ passed in through the QEMU guest agent, so it never crosses the network.
+

@@ -32,3 +32,23 @@ Description: Unseal an OpenBao VM from its Proxmox VE node
  the OpenBao VM on that node every 30 seconds. If OpenBao is sealed, the key is
  passed in through the QEMU guest agent, so it never crosses the network.
 
+Package: ssh-host-cert-renew
+Version: 1.0.0
+Architecture: all
+Maintainer: Rowan Smith <rowanbsmith@users.noreply.github.com>
+Installed-Size: 31
+Depends: debconf (>= 0.5) | debconf-2.0, systemd, python3, openssh-client, openssh-server
+Filename: ./ssh-host-cert-renew_1.0.0_all.deb
+Size: 7100
+MD5sum: d4f16ee6eb86b7c5231b590881313a99
+SHA1: 2c47eeb0d23cc78e62f2b307b0986a289229d8cc
+SHA256: eadccb749af36fb1c12839116b21e3de133e0fbb1f72b5a033855687257c7fe5
+Section: admin
+Priority: optional
+Homepage: https://github.com/rowanbsmith/ssh-host-cert-renew
+Description: Renew this machine's SSH host certificate from OpenBao
+ Logs in to OpenBao with this machine's own AppRole, has its existing ED25519
+ host key signed by the SSH host CA there, checks the result and reloads sshd.
+ A daily timer renews the certificate once it is a week old, and each renewal
+ also replaces the stored login.
+
